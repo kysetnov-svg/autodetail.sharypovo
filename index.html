@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>АвтоДеталь — Запчасти в Шарыпово</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f6f8; color: #333; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* ШАПКА */
+header { background: #1a237e; color: white; padding: 15px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+.header-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+.logo { display: flex; align-items: center; gap: 12px; font-size: 24px; font-weight: 700; cursor: pointer; }
+.logo-icon { width: 40px; height: 40px; background: #ff6f00; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.contacts { display: flex; gap: 25px; font-size: 14px; align-items: center; }
+.header-actions { display: flex; gap: 15px; align-items: center; }
+.cart-btn { position: relative; background: #ff6f00; color: white; border: none; padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: background 0.3s; }
+.cart-btn:hover { background: #e65100; }
+.login-btn { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.5); padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.3s; }
+.login-btn:hover { background: rgba(255,255,255,0.15); border-color: white; }
+.cart-count { position: absolute; top: -8px; right: -8px; background: #e53935; color: white; width: 22px; height: 22px; border-radius: 50%; font-size: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+
+/* НАВИГАЦИЯ */
+nav { background: #283593; }
+.nav-menu { display: flex; list-style: none; gap: 0; }
+.nav-menu li a { display: block; padding: 14px 24px; color: white; text-decoration: none; font-size: 15px; transition: background 0.3s; }
+.nav-menu li a:hover, .nav-menu li a.active { background: #ff6f00; }
+
+/* ПОИСК */
+.search-section { background: linear-gradient(135deg, #1a237e 0%, #283593 100%); padding: 50px 0; text-align: center; color: white; }
+.search-section h1 { font-size: 32px; margin-bottom: 10px; }
+.search-section p { font-size: 16px; opacity: 0.9; margin-bottom: 30px; }
+.search-box { max-width: 700px; margin: 0 auto; display: flex; background: white; border-radius: 50px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+.search-box input { flex: 1; padding: 18px 30px; border: none; font-size: 16px; outline: none; }
+.search-box button { padding: 18px 35px; background: #ff6f00; color: white; border: none; font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.3s; }
+.search-box button:hover { background: #e65100; }
+
+/* ПОДБОР ПО АВТО */
+.car-selector { background: white; padding: 40px 0; border-bottom: 1px solid #e0e0e0; }
+.car-selector h2 { text-align: center; font-size: 24px; margin-bottom: 25px; color: #1a237e; }
+.selector-form { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; max-width: 900px; margin: 0 auto; }
+.selector-form select { padding: 14px 20px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 15px; min-width: 220px; background: white; cursor: pointer; transition: border-color 0.3s; }
+.selector-form select:focus { border-color: #1a237e; outline: none; }
+.selector-form button { padding: 14px 35px; background: #1a237e; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.3s; }
+.selector-form button:hover { background: #283593; }
+
+/* КАТЕГОРИИ */
+.categories { padding: 50px 0; }
+.categories h2 { text-align: center; font-size: 26px; margin-bottom: 35px; color: #1a237e; }
+.cat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+.cat-card { background: white; border-radius: 12px; padding: 30px 20px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.08); transition: transform 0.3s, box-shadow 0.3s; cursor: pointer; }
+.cat-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+.cat-icon { font-size: 40px; margin-bottom: 15px; }
+.cat-card h3 { font-size: 16px; color: #333; margin-bottom: 8px; }
+.cat-card span { font-size: 13px; color: #888; }
+
+/* ПОПУЛЯРНЫЕ ТОВАРЫ */
+.popular { background: white; padding: 50px 0; }
+.popular h2 { text-align: center; font-size: 26px; margin-bottom: 10px; color: #1a237e; }
+.popular > .container > p { text-align: center; color: #888; margin-bottom: 35px; }
+.products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 25px; }
+.product-card { background: white; border: 1px solid #e0e0e0; border-radius: 12px; overflow: hidden; transition: box-shadow 0.3s; cursor: pointer; }
+.product-card:hover { box-shadow: 0 8px 25px rgba(0,0,0,0.12); }
+.product-img { height: 180px; background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); display: flex; align-items: center; justify-content: center; font-size: 60px; }
+.product-info { padding: 20px; }
+.product-info h3 { font-size: 16px; margin-bottom: 8px; color: #333; }
+.product-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+.product-meta .price { font-size: 20px; font-weight: 700; color: #1a237e; }
+.product-meta .status { font-size: 12px; padding: 4px 10px; border-radius: 20px; background: #e8f5e9; color: #2e7d32; }
+.product-btn { width: 100%; padding: 12px; background: #ff6f00; color: white; border: none; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.3s; }
+.product-btn:hover { background: #e65100; }
+.product-btn.added { background: #2e7d32; }
+
+/* ПОДВАЛ */
+footer { background: #1a237e; color: white; padding: 40px 0 20px; margin-top: 0; }
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-bottom: 30px; }
+.footer-col h3 { font-size: 16px; margin-bottom: 15px; color: #ff6f00; }
+.footer-col p, .footer-col a { font-size: 14px; color: #b0b8e0; text-decoration: none; line-height: 1.8; }
+.footer-col a:hover { color: white; }
+.footer-bottom { border-top: 1px solid #283593; padding-top: 20px; text-align: center; font-size: 13px; color: #b0b8e0; }
+
+/* МОДАЛЬНОЕ ОКНО */
+.modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; }
+.modal-overlay.active { display: flex; }
+.modal { background: white; border-radius: 16px; padding: 30px; max-width: 500px; width: 90%; max-height: 80vh; overflow-y: auto; animation: modalIn 0.3s ease; }
+@keyframes modalIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.modal-header h2 { font-size: 20px; color: #1a237e; }
+.modal-close { background: none; border: none; font-size: 24px; cursor: pointer; color: #888; }
+.modal-close:hover { color: #333; }
+.cart-item { display: flex; gap: 15px; padding: 15px 0; border-bottom: 1px solid #f0f0f0; }
+.cart-item-img { width: 60px; height: 60px; background: #e3f2fd; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 30px; flex-shrink: 0; }
+.cart-item-info { flex: 1; }
+.cart-item-info h4 { font-size: 14px; margin-bottom: 4px; }
+.cart-item-info .cart-price { font-size: 16px; font-weight: 700; color: #1a237e; }
+.cart-item-qty { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.cart-item-qty button { width: 28px; height: 28px; border: 1px solid #e0e0e0; background: white; border-radius: 4px; cursor: pointer; font-size: 16px; }
+.cart-item-qty button:hover { background: #f5f5f5; }
+.cart-item-qty span { font-size: 14px; font-weight: 600; min-width: 20px; text-align: center; }
+.cart-remove { background: none; border: none; color: #c62828; cursor: pointer; font-size: 18px; padding: 5px; }
+.cart-total { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-top: 2px solid #e0e0e0; margin-top: 10px; }
+.cart-total span { font-size: 16px; }
+.cart-total strong { font-size: 24px; color: #1a237e; }
+.btn-checkout { width: 100%; padding: 16px; background: #ff6f00; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.3s; }
+.btn-checkout:hover { background: #e65100; }
+.cart-empty { text-align: center; padding: 40px 20px; color: #888; }
+.cart-empty-icon { font-size: 60px; margin-bottom: 15px; }
+
+/* УВЕДОМЛЕНИЕ */
+.toast { position: fixed; bottom: 30px; right: 30px; background: #1a237e; color: white; padding: 16px 24px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 12px; font-size: 14px; z-index: 2000; transform: translateY(100px); opacity: 0; transition: all 0.4s ease; }
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast-icon { font-size: 20px; }
+
+/* АДАПТИВ */
+@media (max-width: 768px) {
+  .header-top { flex-direction: column; text-align: center; }
+  .nav-menu { flex-wrap: wrap; justify-content: center; }
+  .search-box { flex-direction: column; border-radius: 12px; }
+  .selector-form { flex-direction: column; align-items: center; }
+  .selector-form select { width: 100%; max-width: 300px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ШАПКА -->
+<header>
+  <div class="container">
+    <div class="header-top">
+      <div class="logo" onclick="window.location.href='index.html'">
+        <div class="logo-icon">🚗</div>
+        <span>АвтоДеталь</span>
+      </div>
+      <div class="contacts">
+        <span>📍 Шарыпово, ул. Ленина, 15</span>
+        <span>📞 +7 (39153) 2-34-56</span>
+        <span>✉️ info@avtodetail.ru</span>
+      </div>
+      <div class="header-actions">
+        <button class="login-btn" onclick="window.location.href='login.html'">🔑 Войти</button>
+        <button class="cart-btn" onclick="openCart()">
+          🛒 Корзина
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- НАВИГАЦИЯ -->
+<nav>
+  <div class="container">
+    <ul class="nav-menu">
+      <li><a href="index.html" class="active">Главная</a></li>
+      <li><a href="catalog.html">Каталог</a></li>
+      <li><a href="#" onclick="showToast('🔧 Функция в разработке')">Подбор по авто</a></li>
+      <li><a href="#" onclick="showToast('🚚 Информация о доставке')">Доставка</a></li>
+      <li><a href="#" onclick="showToast('📞 Позвоните нам: +7 (39153) 2-34-56')">Контакты</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ПОИСК -->
+<section class="search-section">
+  <div class="container">
+    <h1>Запчасти для вашего автомобиля</h1>
+    <p>Более 15 000 оригинальных и аналоговых запчастей в наличии</p>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Введите артикул, название или OEM-номер..." onkeypress="if(event.key==='Enter')doSearch()">
+      <button onclick="doSearch()">Найти</button>
+    </div>
+  </div>
+</section>
+
+<!-- ПОДБОР ПО АВТО -->
+<section class="car-selector">
+  <div class="container">
+    <h2>🔧 Подбор запчастей по автомобилю</h2>
+    <form class="selector-form" onsubmit="event.preventDefault(); doCarSearch();">
+      <select name="brand" id="brand-select" required>
+        <option value="">Марка авто</option>
+        <option value="toyota">Toyota</option>
+        <option value="nissan">Nissan</option>
+        <option value="hyundai">Hyundai</option>
+        <option value="kia">Kia</option>
+        <option value="lada">Lada (ВАЗ)</option>
+      </select>
+      <select name="model" id="model-select" required>
+        <option value="">Модель</option>
+      </select>
+      <select name="year" id="year-select" required>
+        <option value="">Год выпуска</option>
+      </select>
+      <button type="submit">Подобрать</button>
+    </form>
+  </div>
+</section>
+
+<!-- КАТЕГОРИИ -->
+<section class="categories">
+  <div class="container">
+    <h2>📦 Категории товаров</h2>
+    <div class="cat-grid">
+      <div class="cat-card" onclick="window.location.href='catalog.html'">
+        <div class="cat-icon">⚙️</div>
+        <h3>Двигатель</h3>
+        <span>1 240 товаров</span>
+      </div>
+      <div class="cat-card" onclick="window.location.href='catalog.html'">
+        <div class="cat-icon">🛞</div>
+        <h3>Подвеска</h3>
+        <span>856 товаров</span>
+      </div>
+      <div class="cat-card" onclick="window.location.href='catalog.html'">
+        <div class="cat-icon">🛑</div>
+        <h3>Тормозная система</h3>
+        <span>634 товаров</span>
+      </div>
+      <div class="cat-card" onclick="window.location.href='catalog.html'">
+        <div class="cat-icon">🔌</div>
+        <h3>Электрика</h3>
+        <span>1 532 товара</span>
+      </div>
+      <div class="cat-card" onclick="window.location.href='catalog.html'">
+        <div class="cat-icon">❄️</div>
+        <h3>Система охлаждения</h3>
+        <span>423 товара</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ПОПУЛЯРНЫЕ -->
+<section class="popular">
+  <div class="container">
+    <h2>⭐ Популярные товары</h2>
+    <p>Чаще всего покупают наши клиенты</p>
+    <div class="products-grid">
+      <div class="product-card" onclick="goToProduct(1)">
+        <div class="product-img">🔧</div>
+        <div class="product-info">
+          <h3>Масляный фильтр MANN-FILTER W712/80</h3>
+          <div class="product-meta">
+            <span class="price">850 ₽</span>
+            <span class="status">В наличии</span>
+          </div>
+          <button class="product-btn" onclick="event.stopPropagation(); addToCart(1, 'Масляный фильтр MANN-FILTER W712/80', 850, '🔧')">В корзину</button>
+        </div>
+      </div>
+      <div class="product-card" onclick="goToProduct(2)">
+        <div class="product-img">🛞</div>
+        <div class="product-info">
+          <h3>Амортизатор KYB Excel-G 333115</h3>
+          <div class="product-meta">
+            <span class="price">3 200 ₽</span>
+            <span class="status">В наличии</span>
+          </div>
+          <button class="product-btn" onclick="event.stopPropagation(); addToCart(2, 'Амортизатор KYB Excel-G 333115', 3200, '🛞')">В корзину</button>
+        </div>
+      </div>
+      <div class="product-card" onclick="goToProduct(3)">
+        <div class="product-img">🛑</div>
+        <div class="product-info">
+          <h3>Тормозные колодки Brembo P83054</h3>
+          <div class="product-meta">
+            <span class="price">1 450 ₽</span>
+            <span class="status">В наличии</span>
+          </div>
+          <button class="product-btn" onclick="event.stopPropagation(); addToCart(3, 'Тормозные колодки Brembo P83054', 1450, '🛑')">В корзину</button>
+        </div>
+      </div>
+      <div class="product-card" onclick="goToProduct(4)">
+        <div class="product-img">⚙️</div>
+        <div class="product-info">
+          <h3>Ремень ГРМ Gates 5669XS</h3>
+          <div class="product-meta">
+            <span class="price">2 100 ₽</span>
+            <span class="status">Под заказ</span>
+          </div>
+          <button class="product-btn" onclick="event.stopPropagation(); addToCart(4, 'Ремень ГРМ Gates 5669XS', 2100, '⚙️')">В корзину</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ПОДВАЛ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>О компании</h3>
+        <p>ИП «АвтоДеталь» — надёжный поставщик автозапчастей в г. Шарыпово с 2015 года. Оригинальные и аналоговые запчасти для иномарок и отечественных авто.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Каталог</h3>
+        <a href="catalog.html">Двигатель</a><br>
+        <a href="catalog.html">Подвеска</a><br>
+        <a href="catalog.html">Тормоза</a><br>
+        <a href="catalog.html">Электрика</a><br>
+        <a href="catalog.html">Система охлаждения</a>
+      </div>
+      <div class="footer-col">
+        <h3>Контакты</h3>
+        <p>📍 г. Шарыпово, ул. Ленина, 15</p>
+        <p>📞 +7 (39153) 2-34-56</p>
+        <p>✉️ info@avtodetail.ru</p>
+        <p>🕐 Пн–Пт: 9:00–19:00, Сб: 9:00–16:00</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 ИП «АвтоДеталь». Все права защищены.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- МОДАЛЬНОЕ ОКНО КОРЗИНЫ -->
+<div class="modal-overlay" id="cartModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>🛒 Корзина</h2>
+      <button class="modal-close" onclick="closeCart()">×</button>
+    </div>
+    <div id="cartContent">
+      <div class="cart-empty">
+        <div class="cart-empty-icon">🛒</div>
+        <p>Ваша корзина пуста</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toastIcon">✓</span>
+  <span id="toastText">Товар добавлен в корзину</span>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

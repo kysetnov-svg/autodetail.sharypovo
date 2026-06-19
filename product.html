@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Масляный фильтр MANN-FILTER W712/80 — АвтоДеталь</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f6f8; color: #333; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* ШАПКА */
+header { background: #1a237e; color: white; padding: 15px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+.header-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+.logo { display: flex; align-items: center; gap: 12px; font-size: 24px; font-weight: 700; cursor: pointer; }
+.logo-icon { width: 40px; height: 40px; background: #ff6f00; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.contacts { display: flex; gap: 25px; font-size: 14px; align-items: center; }
+.header-actions { display: flex; gap: 15px; align-items: center; }
+.cart-btn { position: relative; background: #ff6f00; color: white; border: none; padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: background 0.3s; }
+.cart-btn:hover { background: #e65100; }
+.cart-count { position: absolute; top: -8px; right: -8px; background: #e53935; color: white; width: 22px; height: 22px; border-radius: 50%; font-size: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+
+/* НАВИГАЦИЯ */
+nav { background: #283593; }
+.nav-menu { display: flex; list-style: none; gap: 0; }
+.nav-menu li a { display: block; padding: 14px 24px; color: white; text-decoration: none; font-size: 15px; transition: background 0.3s; }
+.nav-menu li a:hover, .nav-menu li a.active { background: #ff6f00; }
+
+/* ХЛЕБНЫЕ КРОШКИ */
+.breadcrumbs { padding: 20px 0; font-size: 14px; color: #888; }
+.breadcrumbs a { color: #1a237e; text-decoration: none; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs span { color: #333; }
+
+/* КАРТОЧКА ТОВАРА */
+.product-detail { background: white; border-radius: 12px; padding: 35px; margin-bottom: 30px; box-shadow: 0 2px 15px rgba(0,0,0,0.05); }
+.product-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+
+.product-gallery { display: flex; flex-direction: column; gap: 15px; }
+.main-image { height: 380px; background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 100px; border: 1px solid #e0e0e0; transition: transform 0.3s; cursor: zoom-in; }
+.main-image:hover { transform: scale(1.02); }
+.thumbnails { display: flex; gap: 10px; }
+.thumb { width: 80px; height: 80px; background: #f5f5f5; border-radius: 8px; border: 2px solid #e0e0e0; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 30px; transition: all 0.3s; }
+.thumb:hover, .thumb.active { border-color: #ff6f00; background: #fff3e0; }
+
+.product-info h1 { font-size: 24px; margin-bottom: 10px; color: #1a237e; line-height: 1.3; }
+.product-sku { font-size: 14px; color: #888; margin-bottom: 20px; }
+.product-sku span { display: inline-block; margin-right: 20px; }
+
+.price-block { background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 25px; }
+.price-block .price { font-size: 32px; font-weight: 700; color: #1a237e; margin-bottom: 8px; }
+.price-block .status { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; padding: 6px 14px; border-radius: 20px; background: #e8f5e9; color: #2e7d32; font-weight: 500; }
+
+.actions { display: flex; gap: 12px; margin-bottom: 25px; }
+.btn-primary { flex: 1; padding: 16px 30px; background: #ff6f00; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.3s; }
+.btn-primary:hover { background: #e65100; }
+.btn-primary.added { background: #2e7d32; }
+.btn-secondary { padding: 16px 30px; background: white; color: #1a237e; border: 2px solid #1a237e; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s; }
+.btn-secondary:hover { background: #1a237e; color: white; }
+
+.delivery-info { display: flex; gap: 20px; font-size: 13px; color: #666; margin-bottom: 25px; flex-wrap: wrap; }
+.delivery-info span { display: flex; align-items: center; gap: 6px; }
+
+/* ТАБЫ */
+.tabs { display: flex; gap: 0; border-bottom: 2px solid #e0e0e0; margin-bottom: 25px; }
+.tab { padding: 14px 25px; background: none; border: none; border-bottom: 2px solid transparent; margin-bottom: -2px; font-size: 15px; font-weight: 500; color: #666; cursor: pointer; transition: all 0.3s; }
+.tab.active { color: #1a237e; border-bottom-color: #1a237e; }
+.tab:hover { color: #1a237e; }
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.specs-table { width: 100%; border-collapse: collapse; }
+.specs-table tr { border-bottom: 1px solid #e0e0e0; }
+.specs-table td { padding: 14px 0; font-size: 14px; }
+.specs-table td:first-child { color: #888; width: 40%; }
+.specs-table td:last-child { color: #333; font-weight: 500; }
+
+.description-text { font-size: 15px; line-height: 1.7; color: #555; }
+.description-text p { margin-bottom: 15px; }
+
+/* ПОХОЖИЕ ТОВАРЫ */
+.similar { margin-bottom: 40px; }
+.similar h2 { font-size: 22px; margin-bottom: 20px; color: #1a237e; }
+.similar-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+.similar-card { background: white; border: 1px solid #e0e0e0; border-radius: 10px; overflow: hidden; transition: box-shadow 0.3s; cursor: pointer; }
+.similar-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+.similar-img { height: 140px; background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); display: flex; align-items: center; justify-content: center; font-size: 40px; }
+.similar-info { padding: 15px; }
+.similar-info h4 { font-size: 14px; margin-bottom: 8px; color: #333; }
+.similar-price { font-size: 18px; font-weight: 700; color: #1a237e; }
+
+/* КОНТАКТЫ МАГАЗИНА */
+.shop-contacts { background: white; border-radius: 12px; padding: 25px; margin-bottom: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+.shop-contacts h3 { font-size: 18px; margin-bottom: 15px; color: #1a237e; }
+.shop-contacts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+.shop-contact-item { display: flex; align-items: flex-start; gap: 12px; }
+.shop-contact-icon { width: 40px; height: 40px; background: #e8eaf6; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.shop-contact-text { font-size: 14px; }
+.shop-contact-text strong { display: block; color: #333; margin-bottom: 3px; }
+.shop-contact-text span { color: #888; }
+
+/* МОДАЛЬНОЕ ОКНО ЗАКАЗА */
+.modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; }
+.modal-overlay.active { display: flex; }
+.modal { background: white; border-radius: 16px; padding: 30px; max-width: 450px; width: 90%; animation: modalIn 0.3s ease; }
+@keyframes modalIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.modal-header h2 { font-size: 20px; color: #1a237e; }
+.modal-close { background: none; border: none; font-size: 24px; cursor: pointer; color: #888; }
+.modal-close:hover { color: #333; }
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; font-size: 13px; font-weight: 600; color: #555; margin-bottom: 6px; }
+.form-group input, .form-group textarea { width: 100%; padding: 12px 14px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 14px; }
+.form-group input:focus, .form-group textarea:focus { border-color: #1a237e; outline: none; }
+.form-group textarea { min-height: 80px; resize: vertical; }
+.btn-submit { width: 100%; padding: 14px; background: #1a237e; color: white; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; transition: background 0.3s; }
+.btn-submit:hover { background: #283593; }
+
+/* МОДАЛЬНОЕ ОКНО КОРЗИНЫ */
+.cart-modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; }
+.cart-modal-overlay.active { display: flex; }
+.cart-modal { background: white; border-radius: 16px; padding: 30px; max-width: 500px; width: 90%; max-height: 80vh; overflow-y: auto; animation: modalIn 0.3s ease; }
+.cart-item { display: flex; gap: 15px; padding: 15px 0; border-bottom: 1px solid #f0f0f0; }
+.cart-item-img { width: 60px; height: 60px; background: #e3f2fd; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 30px; flex-shrink: 0; }
+.cart-item-info { flex: 1; }
+.cart-item-info h4 { font-size: 14px; margin-bottom: 4px; }
+.cart-item-info .cart-price { font-size: 16px; font-weight: 700; color: #1a237e; }
+.cart-item-qty { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.cart-item-qty button { width: 28px; height: 28px; border: 1px solid #e0e0e0; background: white; border-radius: 4px; cursor: pointer; font-size: 16px; }
+.cart-item-qty span { font-size: 14px; font-weight: 600; min-width: 20px; text-align: center; }
+.cart-remove { background: none; border: none; color: #c62828; cursor: pointer; font-size: 18px; padding: 5px; }
+.cart-total { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-top: 2px solid #e0e0e0; margin-top: 10px; }
+.cart-total span { font-size: 16px; }
+.cart-total strong { font-size: 24px; color: #1a237e; }
+.btn-checkout { width: 100%; padding: 16px; background: #ff6f00; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; }
+.btn-checkout:hover { background: #e65100; }
+.cart-empty { text-align: center; padding: 40px 20px; color: #888; }
+.cart-empty-icon { font-size: 60px; margin-bottom: 15px; }
+
+/* TOAST */
+.toast { position: fixed; bottom: 30px; right: 30px; background: #1a237e; color: white; padding: 16px 24px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 12px; font-size: 14px; z-index: 2000; transform: translateY(100px); opacity: 0; transition: all 0.4s ease; }
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* ПОДВАЛ */
+footer { background: #1a237e; color: white; padding: 40px 0 20px; }
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-bottom: 30px; }
+.footer-col h3 { font-size: 16px; margin-bottom: 15px; color: #ff6f00; }
+.footer-col p, .footer-col a { font-size: 14px; color: #b0b8e0; text-decoration: none; line-height: 1.8; }
+.footer-bottom { border-top: 1px solid #283593; padding-top: 20px; text-align: center; font-size: 13px; color: #b0b8e0; }
+
+@media (max-width: 768px) {
+  .product-layout { grid-template-columns: 1fr; }
+  .actions { flex-direction: column; }
+  .tabs { overflow-x: auto; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-top">
+      <div class="logo" onclick="window.location.href='index.html'">
+        <div class="logo-icon">🚗</div>
+        <span>АвтоДеталь</span>
+      </div>
+      <div class="contacts">
+        <span>📍 Шарыпово, ул. Ленина, 15</span>
+        <span>📞 +7 (39153) 2-34-56</span>
+      </div>
+      <div class="header-actions">
+        <button class="cart-btn" onclick="openCart()">
+          🛒 Корзина
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <ul class="nav-menu">
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="catalog.html">Каталог</a></li>
+      <li><a href="#" onclick="showToast('🔧 Функция в разработке')">Подбор по авто</a></li>
+      <li><a href="#" onclick="showToast('🚚 Информация о доставке')">Доставка</a></li>
+      <li><a href="#" onclick="showToast('📞 Позвоните нам: +7 (39153) 2-34-56')">Контакты</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="breadcrumbs">
+    <a href="index.html">Главная</a> → <a href="catalog.html">Каталог</a> → <a href="#">Фильтры</a> → <span>Масляный фильтр MANN-FILTER W712/80</span>
+  </div>
+
+  <div class="product-detail">
+    <div class="product-layout">
+      <div class="product-gallery">
+        <div class="main-image" id="mainImage">🔧</div>
+        <div class="thumbnails">
+          <div class="thumb active" onclick="setImage(this, '🔧')">🔧</div>
+          <div class="thumb" onclick="setImage(this, '📋')">📋</div>
+          <div class="thumb" onclick="setImage(this, '📐')">📐</div>
+        </div>
+      </div>
+
+      <div class="product-info">
+        <h1>Масляный фильтр MANN-FILTER W712/80</h1>
+        <div class="product-sku">
+          <span>Артикул: <strong>W71280</strong></span>
+          <span>OEM-номер: <strong>06A115561B</strong></span>
+        </div>
+
+        <div class="price-block">
+          <div class="price">850 ₽</div>
+          <span class="status">✓ В наличии (12 шт.)</span>
+        </div>
+
+        <div class="actions">
+          <button class="btn-primary" id="orderBtn" onclick="addProductToCart()">🛒 Заказать запчасть</button>
+          <button class="btn-secondary" onclick="openPhoneModal()">📞 Позвонить</button>
+        </div>
+
+        <div class="delivery-info">
+          <span>🚚 Доставка: от 1 дня</span>
+          <span>🔄 Возврат: 14 дней</span>
+          <span>✅ Гарантия: 6 месяцев</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('desc', this)">Описание</button>
+    <button class="tab" onclick="showTab('specs', this)">Характеристики</button>
+    <button class="tab" onclick="showTab('compat', this)">Применимость</button>
+    <button class="tab" onclick="showTab('reviews', this)">Отзывы (3)</button>
+  </div>
+
+  <div id="desc" class="tab-content active" style="background: white; padding: 25px; border-radius: 12px; margin-bottom: 30px;">
+    <div class="description-text">
+      <p>Масляный фильтр <strong>MANN-FILTER W712/80</strong> — высококачественный фильтр для очистки моторного масла от механических примесей, продуктов износа и нагара. Производство Германия.</p>
+      <p>Фильтр обеспечивает надёжную защиту двигателя благодаря многослойной фильтрующей бумаге с высокой степенью удержания частиц. Оснащён обратным клапаном, предотвращающим слив масла при остановке двигателя.</p>
+      <p>Рекомендуется заменять фильтр при каждой замене моторного масла (каждые 10 000–15 000 км пробега).</p>
+    </div>
+  </div>
+
+  <div id="specs" class="tab-content" style="background: white; padding: 25px; border-radius: 12px; margin-bottom: 30px;">
+    <table class="specs-table">
+      <tr><td>Производитель</td><td>MANN-FILTER (Германия)</td></tr>
+      <tr><td>Тип фильтра</td><td>Вставной (картридж)</td></tr>
+      <tr><td>Высота</td><td>123 мм</td></tr>
+      <tr><td>Внешний диаметр</td><td>76 мм</td></tr>
+      <tr><td>Диаметр внутренний</td><td>31 мм</td></tr>
+      <tr><td>Резьба</td><td>3/4"-16 UNF</td></tr>
+      <tr><td>Клапан обратный</td><td>Есть</td></tr>
+      <tr><td>Противодренажный клапан</td><td>Есть</td></tr>
+      <tr><td>Страна производства</td><td>Германия</td></tr>
+    </table>
+  </div>
+
+  <div id="compat" class="tab-content" style="background: white; padding: 25px; border-radius: 12px; margin-bottom: 30px;">
+    <div class="description-text">
+      <p><strong>Audi:</strong> A3 (8L1), A4 (B5), TT (8N3)</p>
+      <p><strong>Volkswagen:</strong> Golf IV, Bora, Jetta, Passat B5, Polo, Caddy</p>
+      <p><strong>SEAT:</strong> Leon, Toledo, Ibiza, Cordoba</p>
+      <p><strong>Skoda:</strong> Octavia I, Fabia I, Superb I</p>
+    </div>
+  </div>
+
+  <div id="reviews" class="tab-content" style="background: white; padding: 25px; border-radius: 12px; margin-bottom: 30px;">
+    <div class="description-text">
+      <p><strong>Алексей К.</strong> ⭐⭐⭐⭐⭐ — «Отличный фильтр, оригинал. Проверил по голограмме — всё честно.»</p>
+      <p><strong>Марина С.</strong> ⭐⭐⭐⭐⭐ — «Быстрая доставка в Шарыпово, упаковка целая. Рекомендую!»</p>
+      <p><strong>Игорь В.</strong> ⭐⭐⭐⭐⭐ — «Стоит уже 20 000 км, масло чистое. Качество на высоте.»</p>
+    </div>
+  </div>
+
+  <div class="shop-contacts">
+    <h3>🏪 Контакты магазина</h3>
+    <div class="shop-contacts-grid">
+      <div class="shop-contact-item">
+        <div class="shop-contact-icon">📍</div>
+        <div class="shop-contact-text">
+          <strong>Адрес</strong>
+          <span>г. Шарыпово, ул. Ленина, 15</span>
+        </div>
+      </div>
+      <div class="shop-contact-item">
+        <div class="shop-contact-icon">📞</div>
+        <div class="shop-contact-text">
+          <strong>Телефон</strong>
+          <span>+7 (39153) 2-34-56</span>
+        </div>
+      </div>
+      <div class="shop-contact-item">
+        <div class="shop-contact-icon">✉️</div>
+        <div class="shop-contact-text">
+          <strong>Email</strong>
+          <span>info@avtodetail.ru</span>
+        </div>
+      </div>
+      <div class="shop-contact-item">
+        <div class="shop-contact-icon">🕐</div>
+        <div class="shop-contact-text">
+          <strong>Режим работы</strong>
+          <span>Пн–Пт: 9:00–19:00, Сб: 9:00–16:00</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="similar">
+    <h2>Похожие товары</h2>
+    <div class="similar-grid">
+      <div class="similar-card" onclick="window.location.href='product.html?id=101'">
+        <div class="similar-img">🔧</div>
+        <div class="similar-info">
+          <h4>Масляный фильтр Bosch F026407183</h4>
+          <div class="similar-price">920 ₽</div>
+        </div>
+      </div>
+      <div class="similar-card" onclick="window.location.href='product.html?id=102'">
+        <div class="similar-img">🔧</div>
+        <div class="similar-info">
+          <h4>Фильтр масляный Mahle OC 47</h4>
+          <div class="similar-price">780 ₽</div>
+        </div>
+      </div>
+      <div class="similar-card" onclick="window.location.href='product.html?id=103'">
+        <div class="similar-img">🔧</div>
+        <div class="similar-info">
+          <h4>Фильтр масляный KNECHT OC 196</h4>
+          <div class="similar-price">1 050 ₽</div>
+        </div>
+      </div>
+      <div class="similar-card" onclick="window.location.href='product.html?id=104'">
+        <div class="similar-img">🔧</div>
+        <div class="similar-info">
+          <h4>Фильтр масляный Hengst H14W30</h4>
+          <div class="similar-price">690 ₽</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>О компании</h3>
+        <p>ИП «АвтоДеталь» — надёжный поставщик автозапчастей в г. Шарыпово с 2015 года.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Контакты</h3>
+        <p>📍 г. Шарыпово, ул. Ленина, 15</p>
+        <p>📞 +7 (39153) 2-34-56</p>
+        <p>✉️ info@avtodetail.ru</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 ИП «АвтоДеталь». Все права защищены.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- МОДАЛЬНОЕ ОКНО ЗАКАЗА -->
+<div class="modal-overlay" id="orderModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>🛒 Оформление заказа</h2>
+      <button class="modal-close" onclick="closeOrderModal()">×</button>
+    </div>
+    <form onsubmit="event.preventDefault(); submitOrder();">
+      <div class="form-group">
+        <label>Ваше имя</label>
+        <input type="text" placeholder="Иван Иванов" required>
+      </div>
+      <div class="form-group">
+        <label>Телефон</label>
+        <input type="tel" placeholder="+7 (___) ___-__-__" required>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="example@mail.ru">
+      </div>
+      <div class="form-group">
+        <label>Комментарий</label>
+        <textarea placeholder="Удобное время для звонка, дополнительные пожелания..."></textarea>
+      </div>
+      <button type="submit" class="btn-submit">✓ Отправить заявку</button>
+    </form>
+  </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО КОРЗИНЫ -->
+<div class="cart-modal-overlay" id="cartModal">
+  <div class="cart-modal">
+    <div class="modal-header">
+      <h2>🛒 Корзина</h2>
+      <button class="modal-close" onclick="closeCart()">×</button>
+    </div>
+    <div id="cartContent">
+      <div class="cart-empty">
+        <div class="cart-empty-icon">🛒</div>
+        <p>Ваша корзина пуста</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span id="toastText">Товар добавлен в корзину</span>
+</div>
+
+<script>
+// ===== КОРЗИНА =====
+let cart = JSON.parse(localStorage.getItem('avtodetail_cart')) || [];
+
+function saveCart() {
+  localStorage.setItem('avtodetail_cart', JSON.stringify(cart));
+  updateCartCount();
+}
+
+function updateCartCount() {
+  const count = cart.reduce((sum, item) => sum + item.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+}
+
+function addProductToCart() {
+  addToCart(1, 'Масляный фильтр MANN-FILTER W712/80', 850, '🔧');
+  const btn = document.getElementById('orderBtn');
+  btn.textContent = '✓ Добавлено в корзину';
+  btn.classList.add('added');
+  setTimeout(() => {
+    btn.textContent = '🛒 Заказать запчасть';
+    btn.classList.remove('added');
+  }, 2000);
+}
+
+function addToCart(id, name, price, icon) {
+  const existing = cart.find(item => item.id === id);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ id, name, price, icon, qty: 1 });
+  }
+  saveCart();
+  showToast('✅ ' + name + ' добавлен в корзину');
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(item => item.id !== id);
+  saveCart();
+  renderCart();
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(item => item.id === id);
+  if (item) {
+    item.qty += delta;
+    if (item.qty <= 0) removeFromCart(id);
+    else { saveCart(); renderCart(); }
+  }
+}
+
+function renderCart() {
+  const content = document.getElementById('cartContent');
+  if (cart.length === 0) {
+    content.innerHTML = '<div class="cart-empty"><div class="cart-empty-icon">🛒</div><p>Ваша корзина пуста</p></div>';
+    return;
+  }
+
+  let html = '';
+  let total = 0;
+  cart.forEach(item => {
+    const itemTotal = item.price * item.qty;
+    total += itemTotal;
+    html += '<div class="cart-item">' +
+      '<div class="cart-item-img">' + item.icon + '</div>' +
+      '<div class="cart-item-info">' +
+        '<h4>' + item.name + '</h4>' +
+        '<div class="cart-price">' + item.price.toLocaleString() + ' ₽</div>' +
+        '<div class="cart-item-qty">' +
+          '<button onclick="changeQty(' + item.id + ', -1)">−</button>' +
+          '<span>' + item.qty + '</span>' +
+          '<button onclick="changeQty(' + item.id + ', 1)">+</button>' +
+        '</div>' +
+      '</div>' +
+      '<button class="cart-remove" onclick="removeFromCart(' + item.id + ')">🗑️</button>' +
+    '</div>';
+  });
+
+  html += '<div class="cart-total"><span>Итого:</span><strong>' + total.toLocaleString() + ' ₽</strong></div>';
+  html += '<button class="btn-checkout" onclick="checkout()">🛒 Оформить заказ</button>';
+  content.innerHTML = html;
+}
+
+function openCart() {
+  renderCart();
+  document.getElementById('cartModal').classList.add('active');
+}
+
+function closeCart() {
+  document.getElementById('cartModal').classList.remove('active');
+}
+
+function checkout() {
+  if (cart.length === 0) return;
+  showToast('🎉 Заказ оформлен! Мы свяжемся с вами.');
+  cart = [];
+  saveCart();
+  setTimeout(closeCart, 2000);
+}
+
+// ===== ТАБЫ =====
+function showTab(tabId, btn) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(tabId).classList.add('active');
+}
+
+// ===== ГАЛЕРЕЯ =====
+function setImage(thumb, icon) {
+  document.querySelectorAll('.thumb').forEach(t => t.classList.remove('active'));
+  thumb.classList.add('active');
+  document.getElementById('mainImage').textContent = icon;
+}
+
+// ===== МОДАЛЬНЫЕ ОКНА =====
+function openPhoneModal() {
+  showToast('📞 Звонок: +7 (39153) 2-34-56');
+}
+
+function closeOrderModal() {
+  document.getElementById('orderModal').classList.remove('active');
+}
+
+function submitOrder() {
+  showToast('🎉 Заявка отправлена! Мы перезвоним вам в ближайшее время.');
+  closeOrderModal();
+}
+
+document.getElementById('orderModal').addEventListener('click', function(e) {
+  if (e.target === this) closeOrderModal();
+});
+document.getElementById('cartModal').addEventListener('click', function(e) {
+  if (e.target === this) closeCart();
+});
+
+// ===== TOAST =====
+let toastTimeout;
+function showToast(text) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toastText').textContent = text;
+  toast.classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// Инициализация
+updateCartCount();
+</script>
+
+</body>
+</html>

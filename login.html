@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вход в админ-панель — АвтоДеталь</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #1a237e 0%, #283593 50%, #3949ab 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.login-container {
+  background: white;
+  border-radius: 20px;
+  padding: 50px 40px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+  text-align: center;
+}
+.login-logo {
+  width: 70px;
+  height: 70px;
+  background: #ff6f00;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  margin: 0 auto 20px;
+}
+.login-container h1 {
+  font-size: 24px;
+  color: #1a237e;
+  margin-bottom: 6px;
+}
+.login-container p {
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 30px;
+}
+.login-form { text-align: left; }
+.form-group {
+  margin-bottom: 18px;
+}
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 6px;
+}
+.form-group input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  font-size: 15px;
+  transition: border-color 0.3s;
+}
+.form-group input:focus {
+  border-color: #1a237e;
+  outline: none;
+}
+.form-group input::placeholder { color: #bbb; }
+.btn-login {
+  width: 100%;
+  padding: 16px;
+  background: #ff6f00;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+  margin-top: 10px;
+}
+.btn-login:hover { background: #e65100; }
+.back-link {
+  display: inline-block;
+  margin-top: 25px;
+  font-size: 14px;
+  color: #1a237e;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.back-link:hover { color: #ff6f00; }
+
+.toast {
+  position: fixed;
+  bottom: 30px; right: 30px;
+  background: #1a237e;
+  color: white;
+  padding: 16px 24px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  z-index: 2000;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+@media (max-width: 480px) {
+  .login-container { padding: 35px 25px; }
+}
+</style>
+</head>
+<body>
+
+<div class="login-container">
+  <div class="login-logo">🚗</div>
+  <h1>Админ-панель</h1>
+  <p>ИП «АвтоДеталь» — г. Шарыпово</p>
+  <form class="login-form" onsubmit="event.preventDefault(); doLogin();">
+    <div class="form-group">
+      <label>Логин</label>
+      <input type="text" id="loginUser" placeholder="Введите логин" value="admin" required>
+    </div>
+    <div class="form-group">
+      <label>Пароль</label>
+      <input type="password" id="loginPass" placeholder="Введите пароль" value="admin" required>
+    </div>
+    <button type="submit" class="btn-login">🔐 Войти в систему</button>
+  </form>
+  <a href="index.html" class="back-link">← Вернуться на сайт</a>
+</div>
+
+<div class="toast" id="toast">
+  <span id="toastText">Сообщение</span>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

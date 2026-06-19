@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Каталог — АвтоДеталь</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f6f8; color: #333; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+/* ШАПКА */
+header { background: #1a237e; color: white; padding: 15px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+.header-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+.logo { display: flex; align-items: center; gap: 12px; font-size: 24px; font-weight: 700; cursor: pointer; }
+.logo-icon { width: 40px; height: 40px; background: #ff6f00; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.contacts { display: flex; gap: 25px; font-size: 14px; align-items: center; }
+.header-actions { display: flex; gap: 15px; align-items: center; }
+.cart-btn { position: relative; background: #ff6f00; color: white; border: none; padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: background 0.3s; }
+.cart-btn:hover { background: #e65100; }
+.cart-count { position: absolute; top: -8px; right: -8px; background: #e53935; color: white; width: 22px; height: 22px; border-radius: 50%; font-size: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+
+/* НАВИГАЦИЯ */
+nav { background: #283593; }
+.nav-menu { display: flex; list-style: none; gap: 0; }
+.nav-menu li a { display: block; padding: 14px 24px; color: white; text-decoration: none; font-size: 15px; transition: background 0.3s; }
+.nav-menu li a:hover, .nav-menu li a.active { background: #ff6f00; }
+
+/* ХЛЕБНЫЕ КРОШКИ */
+.breadcrumbs { padding: 20px 0; font-size: 14px; color: #888; }
+.breadcrumbs a { color: #1a237e; text-decoration: none; }
+.breadcrumbs a:hover { text-decoration: underline; }
+.breadcrumbs span { color: #333; }
+
+/* ЗАГОЛОВОК */
+.page-header { margin-bottom: 25px; }
+.page-header h1 { font-size: 28px; color: #1a237e; margin-bottom: 8px; }
+.page-header p { color: #888; font-size: 15px; }
+
+/* ФИЛЬТРЫ */
+.filters { background: white; padding: 25px; border-radius: 12px; margin-bottom: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+.filters-row { display: flex; gap: 15px; flex-wrap: wrap; align-items: flex-end; }
+.filter-group { display: flex; flex-direction: column; gap: 6px; }
+.filter-group label { font-size: 13px; color: #666; font-weight: 500; }
+.filter-group select, .filter-group input { padding: 10px 14px; border: 2px solid #e0e0e0; border-radius: 6px; font-size: 14px; min-width: 180px; background: white; }
+.filter-group select:focus, .filter-group input:focus { border-color: #1a237e; outline: none; }
+.filter-btn { padding: 10px 24px; background: #1a237e; color: white; border: none; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.3s; height: fit-content; }
+.filter-btn:hover { background: #283593; }
+.reset-btn { padding: 10px 20px; background: #f5f5f5; color: #666; border: 1px solid #e0e0e0; border-radius: 6px; font-size: 14px; cursor: pointer; transition: all 0.3s; height: fit-content; }
+.reset-btn:hover { background: #e0e0e0; }
+
+/* РЕЗУЛЬТАТЫ */
+.results-info { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-size: 14px; color: #666; }
+.results-info span { font-weight: 600; color: #1a237e; }
+.sort-select { padding: 8px 12px; border: 1px solid #e0e0e0; border-radius: 6px; font-size: 14px; }
+
+/* СЕТКА ТОВАРОВ */
+.catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 20px; margin-bottom: 30px; }
+.product-card { background: white; border: 1px solid #e0e0e0; border-radius: 12px; overflow: hidden; transition: box-shadow 0.3s; display: flex; flex-direction: column; cursor: pointer; }
+.product-card:hover { box-shadow: 0 8px 25px rgba(0,0,0,0.12); }
+.product-card.hidden { display: none; }
+.product-img { height: 180px; background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); display: flex; align-items: center; justify-content: center; font-size: 50px; }
+.product-info { padding: 18px; flex: 1; display: flex; flex-direction: column; }
+.product-info h3 { font-size: 15px; margin-bottom: 6px; color: #333; line-height: 1.4; }
+.product-sku { font-size: 12px; color: #888; margin-bottom: 10px; }
+.product-meta { display: flex; justify-content: space-between; align-items: center; margin-top: auto; margin-bottom: 12px; }
+.product-meta .price { font-size: 20px; font-weight: 700; color: #1a237e; }
+.product-meta .status { font-size: 12px; padding: 4px 10px; border-radius: 20px; }
+.status-in { background: #e8f5e9; color: #2e7d32; }
+.status-order { background: #fff3e0; color: #e65100; }
+.product-btn { width: 100%; padding: 11px; background: #ff6f00; color: white; border: none; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.3s; }
+.product-btn:hover { background: #e65100; }
+.product-btn.added { background: #2e7d32; }
+
+/* ПАГИНАЦИЯ */
+.pagination { display: flex; justify-content: center; gap: 8px; margin-top: 20px; }
+.pagination a, .pagination span { padding: 10px 16px; border-radius: 6px; text-decoration: none; font-size: 14px; transition: all 0.3s; cursor: pointer; }
+.pagination a { background: white; color: #1a237e; border: 1px solid #e0e0e0; }
+.pagination a:hover { background: #1a237e; color: white; border-color: #1a237e; }
+.pagination .current { background: #1a237e; color: white; border: 1px solid #1a237e; }
+.pagination .prev, .pagination .next { font-weight: 600; }
+
+/* ПОДВАЛ */
+footer { background: #1a237e; color: white; padding: 40px 0 20px; margin-top: 50px; }
+.footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-bottom: 30px; }
+.footer-col h3 { font-size: 16px; margin-bottom: 15px; color: #ff6f00; }
+.footer-col p, .footer-col a { font-size: 14px; color: #b0b8e0; text-decoration: none; line-height: 1.8; }
+.footer-bottom { border-top: 1px solid #283593; padding-top: 20px; text-align: center; font-size: 13px; color: #b0b8e0; }
+
+/* МОДАЛЬНОЕ ОКНО КОРЗИНЫ */
+.modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center; }
+.modal-overlay.active { display: flex; }
+.modal { background: white; border-radius: 16px; padding: 30px; max-width: 500px; width: 90%; max-height: 80vh; overflow-y: auto; animation: modalIn 0.3s ease; }
+@keyframes modalIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.modal-header h2 { font-size: 20px; color: #1a237e; }
+.modal-close { background: none; border: none; font-size: 24px; cursor: pointer; color: #888; }
+.modal-close:hover { color: #333; }
+.cart-item { display: flex; gap: 15px; padding: 15px 0; border-bottom: 1px solid #f0f0f0; }
+.cart-item-img { width: 60px; height: 60px; background: #e3f2fd; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 30px; flex-shrink: 0; }
+.cart-item-info { flex: 1; }
+.cart-item-info h4 { font-size: 14px; margin-bottom: 4px; }
+.cart-item-info .cart-price { font-size: 16px; font-weight: 700; color: #1a237e; }
+.cart-item-qty { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.cart-item-qty button { width: 28px; height: 28px; border: 1px solid #e0e0e0; background: white; border-radius: 4px; cursor: pointer; font-size: 16px; }
+.cart-item-qty button:hover { background: #f5f5f5; }
+.cart-item-qty span { font-size: 14px; font-weight: 600; min-width: 20px; text-align: center; }
+.cart-remove { background: none; border: none; color: #c62828; cursor: pointer; font-size: 18px; padding: 5px; }
+.cart-total { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-top: 2px solid #e0e0e0; margin-top: 10px; }
+.cart-total span { font-size: 16px; }
+.cart-total strong { font-size: 24px; color: #1a237e; }
+.btn-checkout { width: 100%; padding: 16px; background: #ff6f00; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background 0.3s; }
+.btn-checkout:hover { background: #e65100; }
+.cart-empty { text-align: center; padding: 40px 20px; color: #888; }
+.cart-empty-icon { font-size: 60px; margin-bottom: 15px; }
+
+/* TOAST */
+.toast { position: fixed; bottom: 30px; right: 30px; background: #1a237e; color: white; padding: 16px 24px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 12px; font-size: 14px; z-index: 2000; transform: translateY(100px); opacity: 0; transition: all 0.4s ease; }
+.toast.show { transform: translateY(0); opacity: 1; }
+
+@media (max-width: 768px) {
+  .filters-row { flex-direction: column; align-items: stretch; }
+  .filter-group select, .filter-group input { width: 100%; }
+  .catalog-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-top">
+      <div class="logo" onclick="window.location.href='index.html'">
+        <div class="logo-icon">🚗</div>
+        <span>АвтоДеталь</span>
+      </div>
+      <div class="contacts">
+        <span>📍 Шарыпово, ул. Ленина, 15</span>
+        <span>📞 +7 (39153) 2-34-56</span>
+      </div>
+      <div class="header-actions">
+        <button class="cart-btn" onclick="openCart()">
+          🛒 Корзина
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="container">
+    <ul class="nav-menu">
+      <li><a href="index.html">Главная</a></li>
+      <li><a href="catalog.html" class="active">Каталог</a></li>
+      <li><a href="#" onclick="showToast('🔧 Функция в разработке')">Подбор по авто</a></li>
+      <li><a href="#" onclick="showToast('🚚 Информация о доставке')">Доставка</a></li>
+      <li><a href="#" onclick="showToast('📞 Позвоните нам: +7 (39153) 2-34-56')">Контакты</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="breadcrumbs">
+    <a href="index.html">Главная</a> → <span>Каталог запчастей</span>
+  </div>
+
+  <div class="page-header">
+    <h1>Каталог запчастей</h1>
+    <p id="resultsText">Найдено 12 товаров</p>
+  </div>
+
+  <div class="filters">
+    <div class="filters-row">
+      <div class="filter-group">
+        <label>Категория</label>
+        <select id="filterCategory" onchange="applyFilters()">
+          <option value="">Все категории</option>
+          <option value="Фильтры">Фильтры</option>
+          <option value="Подвеска">Подвеска</option>
+          <option value="Тормоза">Тормоза</option>
+          <option value="Двигатель">Двигатель</option>
+          <option value="Электрика">Электрика</option>
+          <option value="Охлаждение">Система охлаждения</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Марка авто</label>
+        <select id="filterBrand" onchange="applyFilters()">
+          <option value="">Все марки</option>
+          <option value="Toyota">Toyota</option>
+          <option value="Nissan">Nissan</option>
+          <option value="Hyundai">Hyundai</option>
+          <option value="Kia">Kia</option>
+          <option value="Lada">Lada</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Поиск</label>
+        <input type="text" id="filterSearch" placeholder="Артикул или название..." oninput="applyFilters()">
+      </div>
+      <button class="filter-btn" onclick="applyFilters()">Применить</button>
+      <button class="reset-btn" onclick="resetFilters()">Сбросить</button>
+    </div>
+  </div>
+
+  <div class="results-info">
+    <span id="showingText">Показано 12 товаров</span>
+    <select class="sort-select" onchange="sortProducts(this.value)">
+      <option value="popular">По популярности</option>
+      <option value="price-asc">Сначала дешёвые</option>
+      <option value="price-desc">Сначала дорогие</option>
+      <option value="name">По названию</option>
+    </select>
+  </div>
+
+  <div class="catalog-grid" id="catalogGrid">
+    <div class="product-card" data-category="Фильтры" data-brand="Volkswagen" data-name="Масляный фильтр MANN-FILTER W712/80" data-price="850">
+      <div class="product-img">🔧</div>
+      <div class="product-info">
+        <h3>Масляный фильтр MANN-FILTER W712/80</h3>
+        <div class="product-sku">Артикул: W71280 | OEM: 06A115561B</div>
+        <div class="product-meta">
+          <span class="price">850 ₽</span>
+          <span class="status status-in">В наличии</span>
+        </div>
+        <button class="product-btn" onclick="event.stopPropagation(); addToCart(1, 'Масляный фильтр MANN-FILTER W712/80', 850, '🔧')">В корзину</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="Подвеска" data-brand="Toyota" data-name="Амортизатор KYB Excel-G 333115" data-price="3200">
+      <div class="product-img">🛞</div>
+      <div class="product-info">
+        <h3>Амортизатор задний KYB Excel-G 333115</h3>
+        <div class="product-sku">Артикул: 333115 | OEM: 48530-12760</div>
+        <div class="product-meta">
+          <span class="price">3 200 ₽</span>
+          <span class="status status-in">В наличии</span>
+        </div>
+        <button class="product-btn" onclick="event.stopPropagation(); addToCart(2, 'Амортизатор KYB Excel-G 333115', 3200, '🛞')">В корзину</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="Тормоза" data-brand="Toyota" data-name="Тормозные колодки Brembo P83054" data-price="1450">
+      <div class="product-img">🛑</div>
+      <div class="product-info">
+        <h3>Тормозные колодки передние Brembo P83054</h3>
+        <div class="product-sku">Артикул: P83054 | OEM: 04465-02220</div>
+        <div class="product-meta">
+          <span class="price">1 450 ₽</span>
+          <span class="status status-in">В наличии</span>
+        </div>
+        <button class="product-btn" onclick="event.stopPropagation(); addToCart(3, 'Тормозные колодки Brembo P83054', 1450, '🛑')">В корзину</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="Двигатель" data-brand="Toyota" data-name="Ремень ГРМ Gates 5669XS" data-price="2100">
+      <div class="product-img">⚙️</div>
+      <div class="product-info">
+        <h3>Ремень ГРМ Gates 5669XS</h3>
+        <div class="product-sku">Артикул: 5669XS | OEM: 13568-09041</div>
+        <div class="product-meta">
+          <span class="price">2 100 ₽</span>
+          <span class="status status-order">Под заказ</span>
+        </div>
+        <button class="product-btn" onclick="event.stopPropagation(); addToCart(4, 'Ремень ГРМ Gates 5669XS', 2100, '⚙️')">В корзину</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="Электрика" data-brand="Toyota" data-name="Свеча зажигания NGK BKR6E" data-price="320">
+      <div class="product-img">🔌</div>
+      <div class="product-info">
+        <h3>Свеча зажигания NGK BKR6E 6962</h3>
+        <div class="product-sku">Артикул: 6962 | OEM: 90919-01184</div>
+        <div class="product-meta">
+          <span class="price">320 ₽</span>
+          <span class="status status-in">В наличии</span>
+        </div>
+        <button class="product-btn" onclick="event.stopPropagation(); addToCart(5, 'Свеча зажигания NGK BKR6E', 320, '🔌')">В корзину</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="Охлаждение" data-brand="Toyota" data-name="Радиатор охлаждения Nissens" data-price="8900">
+      <div class="product-img">❄️</div>
+      <div class="product-info">
+        <h3>Радиатор охлаждения Nissens 64779A</h3>
+        <div class="product-sku">Артикул: 64779A | OEM: 16400-0H291</div>
+        <div class="product-meta">
+          <span class="price">8 900 ₽</span>
+          <span class="status status-in">В наличии</span>
+        </div>
+        <button class="product-btn" onclick="event.stopPropagation(); addToCart(6, 'Радиатор охлаждения Nissens', 8900, '❄️')">В корзину</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="Двигатель" data-brand="Toyota" data-name="Помпа водяная SKF" data-price="2850">
+      <div class="product-img">⚙️</div>
+      <div class="product-info">
+        <h3>Помпа водяная SKF VKPC 88617</h3>
+        <div class="product-sku">Артикул: VKPC88617 | OEM: 16100-09460</div>
+        <div class="product-meta">
+          <span class="price">2 850 ₽</span>
+          <span class="status status-in">В наличии</span>
+        </div>
+        <button class="product-btn" onclick="event.stopPropagation(); addToCart(7, 'Помпа водяная SKF VKPC 88617', 2850, '⚙️')">В корзину</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="Подвеска" data-brand="Toyota" data-name="Пружина подвески FEBI" data-price="1750">
+      <div class="product-img">🛞</div>
+      <div class="product-info">
+        <h3>Пружина подвески FEBI 37881</h3>
+        <div class="product-sku">Артикул: 37881 | OEM: 48131-1A470</div>
+        <div class="product-meta">
+          <span class="price">1 750 ₽</span>
+          <span class="status status-order">Под заказ</span>
+        </div>
+        <button class="product-btn" onclick="event.stopPropagation(); addToCart(8, 'Пружина подвески FEBI 37881', 1750, '🛞')">В корзину</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="Тормоза" data-brand="Toyota" data-name="Диск тормозной ATE" data-price="2400">
+      <div class="product-img">🛑</div>
+      <div class="product-info">
+        <h3>Диск тормозной передний ATE 24.0122</h3>
+        <div class="product-sku">Артикул: 24012201561 | OEM: 43512-02270</div>
+        <div class="product-meta">
+          <span class="price">2 400 ₽</span>
+          <span class="status status-in">В наличии</span>
+        </div>
+        <button class="product-btn" onclick="event.stopPropagation(); addToCart(9, 'Диск тормозной ATE', 2400, '🛑')">В корзину</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="Электрика" data-brand="Toyota" data-name="Генератор Bosch" data-price="15600">
+      <div class="product-img">🔌</div>
+      <div class="product-info">
+        <h3>Генератор Bosch 0986046340</h3>
+        <div class="product-sku">Артикул: 0986046340 | OEM: 27060-0T041</div>
+        <div class="product-meta">
+          <span class="price">15 600 ₽</span>
+          <span class="status status-in">В наличии</span>
+        </div>
+        <button class="product-btn" onclick="event.stopPropagation(); addToCart(10, 'Генератор Bosch', 15600, '🔌')">В корзину</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="Охлаждение" data-brand="Toyota" data-name="Вентилятор радиатора Valeo" data-price="4200">
+      <div class="product-img">❄️</div>
+      <div class="product-info">
+        <h3>Вентилятор радиатора Valeo 696732</h3>
+        <div class="product-sku">Артикул: 696732 | OEM: 16363-0T020</div>
+        <div class="product-meta">
+          <span class="price">4 200 ₽</span>
+          <span class="status status-in">В наличии</span>
+        </div>
+        <button class="product-btn" onclick="event.stopPropagation(); addToCart(11, 'Вентилятор радиатора Valeo', 4200, '❄️')">В корзину</button>
+      </div>
+    </div>
+
+    <div class="product-card" data-category="Фильтры" data-brand="Toyota" data-name="Воздушный фильтр Bosch" data-price="650">
+      <div class="product-img">🔧</div>
+      <div class="product-info">
+        <h3>Воздушный фильтр Bosch F026400157</h3>
+        <div class="product-sku">Артикул: F026400157 | OEM: 17801-0T020</div>
+        <div class="product-meta">
+          <span class="price">650 ₽</span>
+          <span class="status status-in">В наличии</span>
+        </div>
+        <button class="product-btn" onclick="event.stopPropagation(); addToCart(12, 'Воздушный фильтр Bosch', 650, '🔧')">В корзину</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pagination">
+    <span class="prev">← Назад</span>
+    <span class="current">1</span>
+    <span onclick="showToast('📄 Страница 2')">2</span>
+    <span onclick="showToast('📄 Страница 3')">3</span>
+    <span onclick="showToast('📄 Страница 4')">4</span>
+    <span>...</span>
+    <span onclick="showToast('📄 Страница 13')">13</span>
+    <span class="next" onclick="showToast('📄 Следующая страница')">Вперёд →</span>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>О компании</h3>
+        <p>ИП «АвтоДеталь» — надёжный поставщик автозапчастей в г. Шарыпово с 2015 года.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Контакты</h3>
+        <p>📍 г. Шарыпово, ул. Ленина, 15</p>
+        <p>📞 +7 (39153) 2-34-56</p>
+        <p>✉️ info@avtodetail.ru</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 ИП «АвтоДеталь». Все права защищены.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- МОДАЛЬНОЕ ОКНО КОРЗИНЫ -->
+<div class="modal-overlay" id="cartModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>🛒 Корзина</h2>
+      <button class="modal-close" onclick="closeCart()">×</button>
+    </div>
+    <div id="cartContent">
+      <div class="cart-empty">
+        <div class="cart-empty-icon">🛒</div>
+        <p>Ваша корзина пуста</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span id="toastText">Товар добавлен в корзину</span>
+</div>
+
+<script>
+// ===== КОРЗИНА =====
+let cart = JSON.parse(localStorage.getItem('avtodetail_cart')) || [];
+
+function saveCart() {
+  localStorage.setItem('avtodetail_cart', JSON.stringify(cart));
+  updateCartCount();
+}
+
+function updateCartCount() {
+  const count = cart.reduce((sum, item) => sum + item.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+}
+
+function addToCart(id, name, price, icon) {
+  const existing = cart.find(item => item.id === id);
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ id, name, price, icon, qty: 1 });
+  }
+  saveCart();
+  showToast('✅ ' + name + ' добавлен в корзину');
+
+  const btn = event.target;
+  btn.textContent = '✓ Добавлено';
+  btn.classList.add('added');
+  setTimeout(() => {
+    btn.textContent = 'В корзину';
+    btn.classList.remove('added');
+  }, 1500);
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(item => item.id !== id);
+  saveCart();
+  renderCart();
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(item => item.id === id);
+  if (item) {
+    item.qty += delta;
+    if (item.qty <= 0) removeFromCart(id);
+    else { saveCart(); renderCart(); }
+  }
+}
+
+function renderCart() {
+  const content = document.getElementById('cartContent');
+  if (cart.length === 0) {
+    content.innerHTML = '<div class="cart-empty"><div class="cart-empty-icon">🛒</div><p>Ваша корзина пуста</p></div>';
+    return;
+  }
+
+  let html = '';
+  let total = 0;
+  cart.forEach(item => {
+    const itemTotal = item.price * item.qty;
+    total += itemTotal;
+    html += '<div class="cart-item">' +
+      '<div class="cart-item-img">' + item.icon + '</div>' +
+      '<div class="cart-item-info">' +
+        '<h4>' + item.name + '</h4>' +
+        '<div class="cart-price">' + item.price.toLocaleString() + ' ₽</div>' +
+        '<div class="cart-item-qty">' +
+          '<button onclick="changeQty(' + item.id + ', -1)">−</button>' +
+          '<span>' + item.qty + '</span>' +
+          '<button onclick="changeQty(' + item.id + ', 1)">+</button>' +
+        '</div>' +
+      '</div>' +
+      '<button class="cart-remove" onclick="removeFromCart(' + item.id + ')">🗑️</button>' +
+    '</div>';
+  });
+
+  html += '<div class="cart-total"><span>Итого:</span><strong>' + total.toLocaleString() + ' ₽</strong></div>';
+  html += '<button class="btn-checkout" onclick="checkout()">🛒 Оформить заказ</button>';
+  content.innerHTML = html;
+}
+
+function openCart() {
+  renderCart();
+  document.getElementById('cartModal').classList.add('active');
+}
+
+function closeCart() {
+  document.getElementById('cartModal').classList.remove('active');
+}
+
+function checkout() {
+  if (cart.length === 0) return;
+  showToast('🎉 Заказ оформлен! Мы свяжемся с вами.');
+  cart = [];
+  saveCart();
+  setTimeout(closeCart, 2000);
+}
+
+document.getElementById('cartModal').addEventListener('click', function(e) {
+  if (e.target === this) closeCart();
+});
+
+// ===== TOAST =====
+let toastTimeout;
+function showToast(text) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toastText').textContent = text;
+  toast.classList.add('show');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// ===== ФИЛЬТРЫ =====
+function applyFilters() {
+  const category = document.getElementById('filterCategory').value;
+  const brand = document.getElementById('filterBrand').value;
+  const search = document.getElementById('filterSearch').value.toLowerCase();
+
+  const cards = document.querySelectorAll('.product-card');
+  let visible = 0;
+
+  cards.forEach(card => {
+    const cardCategory = card.dataset.category;
+    const cardBrand = card.dataset.brand;
+    const cardName = card.dataset.name.toLowerCase();
+
+    const matchCat = !category || cardCategory === category;
+    const matchBrand = !brand || cardBrand === brand;
+    const matchSearch = !search || cardName.includes(search);
+
+    if (matchCat && matchBrand && matchSearch) {
+      card.classList.remove('hidden');
+      visible++;
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+
+  document.getElementById('resultsText').textContent = 'Найдено ' + visible + ' товаров';
+  document.getElementById('showingText').textContent = 'Показано ' + visible + ' товаров';
+
+  if (visible === 0) {
+    showToast('😕 По вашему запросу ничего не найдено');
+  }
+}
+
+function resetFilters() {
+  document.getElementById('filterCategory').value = '';
+  document.getElementById('filterBrand').value = '';
+  document.getElementById('filterSearch').value = '';
+  applyFilters();
+  showToast('🔄 Фильтры сброшены');
+}
+
+function sortProducts(type) {
+  const grid = document.getElementById('catalogGrid');
+  const cards = Array.from(grid.querySelectorAll('.product-card:not(.hidden)'));
+
+  cards.sort((a, b) => {
+    if (type === 'price-asc') return parseInt(a.dataset.price) - parseInt(b.dataset.price);
+    if (type === 'price-desc') return parseInt(b.dataset.price) - parseInt(a.dataset.price);
+    if (type === 'name') return a.dataset.name.localeCompare(b.dataset.name);
+    return 0;
+  });
+
+  cards.forEach(card => grid.appendChild(card));
+  showToast('📊 Сортировка применена');
+}
+
+// Инициализация
+updateCartCount();
+</script>
+
+</body>
+</html>
